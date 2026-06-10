@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Django Signals Assignment</title>
+
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family: Inter, Arial, sans-serif;
+    }
+
+    body{
+        min-height:100vh;
+        background: linear-gradient(135deg,#0f172a,#1e293b);
+        color:white;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        padding:40px;
+    }
+
+    .container{
+        width:100%;
+        max-width:1100px;
+    }
+
+    .hero{
+        text-align:center;
+        margin-bottom:50px;
+    }
+
+    .hero h1{
+        font-size:3rem;
+        margin-bottom:15px;
+    }
+
+    .hero p{
+        color:#cbd5e1;
+        font-size:1.1rem;
+    }
+
+    .grid{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+        gap:25px;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.08);
+        backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,0.1);
+        border-radius:20px;
+        padding:30px;
+        transition:0.3s ease;
+    }
+
+    .card:hover{
+        transform:translateY(-8px);
+        box-shadow:0 15px 35px rgba(0,0,0,.35);
+    }
+
+    .card h2{
+        margin-bottom:15px;
+        font-size:1.4rem;
+    }
+
+    .card p{
+        color:#cbd5e1;
+        margin-bottom:25px;
+        line-height:1.6;
+    }
+
+    .btn{
+        display:inline-block;
+        text-decoration:none;
+        color:white;
+        background:#3b82f6;
+        padding:12px 24px;
+        border-radius:10px;
+        font-weight:600;
+        transition:0.3s ease;
+    }
+
+    .btn:hover{
+        background:#2563eb;
+    }
+
+    .footer{
+        text-align:center;
+        margin-top:50px;
+        color:#94a3b8;
+    }
+
+    .badge{
+        display:inline-block;
+        padding:8px 15px;
+        border-radius:30px;
+        background:#1d4ed8;
+        margin-bottom:20px;
+        font-size:14px;
+        font-weight:600;
+    }
+
+    .summary{
+    background:rgba(255,255,255,0.06);
+    padding:25px;
+    border-radius:18px;
+    margin-bottom:30px;
+    border:1px solid rgba(255,255,255,.1);
+    }
+
+    .summary h3{
+        margin-bottom:15px;
+    }
+
+    .summary ul{
+        list-style:none;
+    }
+
+    .summary li{
+        margin-bottom:10px;
+        color:#cbd5e1;
+    }
+
+    .tag{
+        display:inline-block;
+        background:#2563eb;
+        padding:6px 12px;
+        border-radius:20px;
+        font-size:12px;
+        margin-bottom:15px;
+    }
+
+    .card{
+        cursor:pointer;
+    }
+
+    .tech-stack{
+        margin-top:40px;
+        text-align:center;
+    }
+
+    .tech-stack h3{
+        margin-bottom:20px;
+    }
+
+    .stack-items{
+        display:flex;
+        flex-wrap:wrap;
+        justify-content:center;
+        gap:12px;
+    }
+
+    .stack-items span{
+        background:rgba(255,255,255,.08);
+        padding:10px 16px;
+        border-radius:30px;
+        border:1px solid rgba(255,255,255,.1);
+    }
+
+    .footer{
+        margin-top:50px;
+        text-align:center;
+        color:#94a3b8;
+    }
+
+    .footer p{
+        margin:5px 0;
+    }
+
+    .hero h1{
+        font-size:3.2rem;
+        margin-bottom:15px;
+        background: linear-gradient(90deg,#ffffff,#60a5fa);
+        -webkit-background-clip:text;
+        -webkit-text-fill-color:transparent;
+    }
+
+    .card{
+        background:rgba(255,255,255,0.08);
+        backdrop-filter:blur(12px);
+        border:1px solid rgba(255,255,255,0.1);
+        border-radius:20px;
+        padding:30px;
+        transition:all .3s ease;
+    }
+
+    .card:hover{
+        transform:translateY(-10px);
+        box-shadow:0 20px 40px rgba(0,0,0,.4);
+        border-color:#3b82f6;
+    }
+
+    .btn{
+        width:100%;
+        text-align:center;
+    }
+
+    .summary{
+        margin-bottom:40px;
+    }
+
+    .summary li{
+        padding:8px 0;
+    }
+
+</style>
+
+
+</head>
+<body>
+
+<body>
+
+<div class="container">
+
+
+<div class="hero">
+    <div class="badge">Django + Python Technical Assignment</div>
+
+    <h1>Django Signals & Python OOP Assignment</h1>
+
+    <p>
+        Demonstration of Django Signals behavior and Python custom class implementation
+        through practical examples and proof-based solutions.
+    </p>
+</div>
+
+<div class="summary">
+    <h3>Assignment Overview</h3>
+
+    <ul>
+        <li>⚡ Question 1 — Signal Execution (Synchronous vs Asynchronous)</li>
+        <li>🧵 Question 2 — Signal Thread Behavior</li>
+        <li>🗄️ Question 3 — Signal Transaction Behavior</li>
+        <li>📐 Question 4 — Custom Iterable Rectangle Class</li>
+    </ul>
+</div>
+
+<div class="grid">
+
+    <div class="card">
+        <span class="tag">Signals</span>
+
+        <h2>⚡ Question 1</h2>
+
+        <p>
+            Verify whether Django signals execute synchronously
+            or asynchronously by default.
+        </p>
+
+        <a href="/Q1/" class="btn">
+            View Solution
+        </a>
+    </div>
+
+    <div class="card">
+        <span class="tag">Threading</span>
+
+        <h2>🧵 Question 2</h2>
+
+        <p>
+            Demonstrate whether Django signals run in the same
+            thread as the caller.
+        </p>
+
+        <a href="/Q2/" class="btn">
+            View Solution
+        </a>
+    </div>
+
+    <div class="card">
+        <span class="tag">Transactions</span>
+
+        <h2>🗄️ Question 3</h2>
+
+        <p>
+            Demonstrate whether Django signals participate
+            in the same database transaction.
+        </p>
+
+        <a href="/Q3/" class="btn">
+            View Solution
+        </a>
+    </div>
+
+    <div class="card">
+        <span class="tag">Python OOP</span>
+
+        <h2>📐 Question 4</h2>
+
+        <p>
+            Create an iterable Rectangle class that returns
+            length and width in the required dictionary format.
+        </p>
+
+        <a href="/Q4/" class="btn">
+            View Solution
+        </a>
+    </div>
+
+</div>
+
+<div class="tech-stack">
+    <h3>Technology Stack</h3>
+
+    <div class="stack-items">
+        <span>Python 3</span>
+        <span>Django</span>
+        <span>SQLite</span>
+        <span>Django Signals</span>
+        <span>OOP</span>
+        <span>Git</span>
+        <span>GitHub</span>
+    </div>
+</div>
+
+<div class="footer">
+    <p><strong>Developed by Pranav Patel</strong></p>
+    <p>Python Developer • Django Enthusiast</p>
+    <p>Django Signals Assignment Submission</p>
+</div>
+
+
+</div>
+
+</body>
+
+
+</body>
+</html>
